@@ -28,15 +28,15 @@ These numbers come from simulated data, where the fraud patterns are cleaner tha
 | Typology | Pattern |
 |---|---|
 | Account takeover | burst of online transfers to new payees, usually from a new device, often at night or from abroad |
-| Structuring | 3–6 cash deposits of $8,500–9,950 within a few days, then a transfer out |
-| Mule | large incoming transfer from a new payer, passed on to 2–4 new payees within hours |
-| Card testing | 5–15 payments under $5 at different merchants within minutes, then large purchases |
+| Structuring | 3-6 cash deposits of $8,500-9,950 within a few days, then a transfer out |
+| Mule | large incoming transfer from a new payer, passed on to 2-4 new payees within hours |
+| Card testing | 5-15 payments under $5 at different merchants within minutes, then large purchases |
 
 Hard negatives keep the problem honest: a new phone mid-period, app-store micro-payment bursts, a business depositing cash near the threshold, sale proceeds received and paid on the same day, one-off large purchases.
 
 **Features** (`fraudml/features.py`): 24 per transaction, computed only from the customer's earlier transactions (left-closed time windows). Examples: amount against the customer's own history, first time with this counterparty or device, transactions in the last hour, money received in the last 6 hours and the share passed on, near-threshold cash deposits this week. A test changes a future transaction and checks that no earlier feature moves.
 
-**Split**: by time. Train January–April, validation May, test June. A random split would let the model learn a customer's later behaviour.
+**Split**: by time. Train January-April, validation May, test June. A random split would let the model learn a customer's later behaviour.
 
 **Threshold** (`fraudml/metrics.py`): chosen on validation to minimise $15 of analyst time per alert plus $400 per missed case, then applied unchanged to the test month. The report also gives precision and recall for a fixed daily capacity (top 20 transactions a day), which is how investigation teams actually work.
 
