@@ -1,0 +1,187 @@
+{
+  "version": "1.0.0",
+  "data": {
+    "transactions": 244157,
+    "customers": 1000,
+    "fraud_rate": 0.0044,
+    "train": {
+      "rows": 162298,
+      "frauds": 596
+    },
+    "validation": {
+      "rows": 40996,
+      "frauds": 216
+    },
+    "test": {
+      "rows": 40863,
+      "frauds": 268
+    }
+  },
+  "costs": {
+    "review_per_alert": 15.0,
+    "missed_case": 400.0
+  },
+  "daily_capacity": 20,
+  "models": {
+    "rules": {
+      "pr_auc": 0.37,
+      "roc_auc": 0.819,
+      "at_threshold": {
+        "alerts": 351,
+        "alerts_per_day": 11.7,
+        "precision": 0.49,
+        "recall": 0.642,
+        "cost": 43665
+      },
+      "at_capacity": {
+        "k": 600,
+        "precision": 0.293,
+        "recall": 0.657
+      },
+      "recall_by_typology": {
+        "account_takeover": 0.333,
+        "card_testing": 0.802,
+        "mule": 0.531,
+        "structuring": 0.696
+      },
+      "per_rule_alerts": {
+        "R1_large_to_new_payee": 154,
+        "R2_structuring": 32,
+        "R3_rapid_pass_through": 83,
+        "R4_card_testing": 103,
+        "R5_new_device_risky_context": 32
+      }
+    },
+    "logistic_regression": {
+      "threshold": 0.76706,
+      "pr_auc": 0.825,
+      "roc_auc": 0.998,
+      "at_threshold": {
+        "alerts": 532,
+        "alerts_per_day": 17.7,
+        "precision": 0.477,
+        "recall": 0.948,
+        "cost": 13580
+      },
+      "at_capacity": {
+        "k": 600,
+        "precision": 0.43,
+        "recall": 0.963
+      },
+      "recall_by_typology": {
+        "account_takeover": 0.81,
+        "card_testing": 0.991,
+        "mule": 0.922,
+        "structuring": 1.0
+      }
+    },
+    "gradient_boosting": {
+      "threshold": 0.35872,
+      "pr_auc": 0.952,
+      "roc_auc": 0.999,
+      "at_threshold": {
+        "alerts": 353,
+        "alerts_per_day": 11.8,
+        "precision": 0.717,
+        "recall": 0.944,
+        "cost": 11295
+      },
+      "at_capacity": {
+        "k": 600,
+        "precision": 0.443,
+        "recall": 0.993
+      },
+      "recall_by_typology": {
+        "account_takeover": 0.881,
+        "card_testing": 1.0,
+        "mule": 0.891,
+        "structuring": 0.946
+      }
+    }
+  },
+  "chosen_model": "gradient_boosting",
+  "feature_importance": [
+    {
+      "feature": "new_device",
+      "importance": 0.4639
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1942
+    },
+    {
+      "feature": "new_counterparty",
+      "importance": 0.1319
+    },
+    {
+      "feature": "cash_deposits_near_threshold_7d",
+      "importance": 0.07
+    },
+    {
+      "feature": "ch_card_present",
+      "importance": 0.0568
+    },
+    {
+      "feature": "amount_z",
+      "importance": 0.0484
+    },
+    {
+      "feature": "ch_transfer",
+      "importance": 0.024
+    },
+    {
+      "feature": "cash_deposit_sum_7d",
+      "importance": 0.0207
+    },
+    {
+      "feature": "hour",
+      "importance": 0.016
+    },
+    {
+      "feature": "small_online_count_1h",
+      "importance": 0.0145
+    }
+  ],
+  "drift_train_vs_test": [
+    {
+      "feature": "amount_to_max_ratio",
+      "psi": 0.3457,
+      "status": "investigate"
+    },
+    {
+      "feature": "account_age_days",
+      "psi": 0.0568,
+      "status": "stable"
+    },
+    {
+      "feature": "amount_z",
+      "psi": 0.0563,
+      "status": "stable"
+    },
+    {
+      "feature": "log_amount",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "debit_sum_24h",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "cash_deposit_sum_7d",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "hour",
+      "psi": 0.0003,
+      "status": "stable"
+    },
+    {
+      "feature": "is_credit",
+      "psi": 0.0,
+      "status": "stable"
+    }
+  ]
+}
